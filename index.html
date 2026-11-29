@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0B0A">
+  <meta name="description" content="40 道生活化小问题，测出藏在你灵魂深处的那一种原罪。趣味娱乐，非专业心理诊断。">
+  <title>七宗罪人格测试</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+SC:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main id="app">
+    <!-- ───────── 首页 ───────── -->
+    <section id="screen-home" class="screen is-active" aria-labelledby="home-title">
+      <div class="home">
+        <p class="eyebrow">Septem Peccata Mortalia</p>
+        <h1 id="home-title" class="home-title">
+          <span class="home-title__main">七宗罪</span>
+          <span class="home-title__sub">人格测试</span>
+        </h1>
+        <p class="home-lead">傲慢、嫉妒、暴怒、懒惰、贪婪、暴食、色欲——<br>你的灵魂深处，住着哪一位？</p>
+
+        <ol class="glyph-row" id="glyphRow" aria-label="七种原罪"></ol>
+
+        <ul class="home-meta" aria-label="测试信息">
+          <li><strong>40</strong><span>道题</span></li>
+          <li><strong>5</strong><span>分钟</span></li>
+          <li><strong>7</strong><span>种原罪</span></li>
+        </ul>
+
+        <button type="button" class="btn btn--primary" id="btnStart">
+          开始审判
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="home-note">凭第一直觉作答，没有对错之分<br>本测试仅供娱乐，不是考试，也不构成任何专业心理诊断</p>
+      </div>
+    </section>
+
+    <!-- ───────── 答题 ───────── -->
+    <section id="screen-quiz" class="screen" aria-label="答题">
+      <div class="quiz">
+        <header class="quiz-head">
+          <button type="button" class="icon-btn" id="btnBack" aria-label="上一题">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="quiz-progress">
+            <div class="quiz-progress__meta">
+              <span class="chip" id="qCategory">日常习惯</span>
+              <span class="quiz-progress__count" id="qCount" aria-live="polite">1 / 40</span>
+            </div>
+            <div class="bar" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" id="qBar">
+              <div class="bar__fill" id="qBarFill"></div>
+            </div>
+          </div>
+        </header>
+
+        <div class="q-stage">
+          <article class="q-card" id="qCard">
+            <p class="q-index" id="qIndex">Q.01</p>
+            <h2 class="q-text" id="qText"></h2>
+            <div class="options" id="qOptions" role="radiogroup" aria-labelledby="qText"></div>
+          </article>
+        </div>
+        <p class="quiz-hint">电脑端可按 1–4 键作答，← 键返回上一题</p>
+      </div>
+    </section>
+
+    <!-- ───────── 计算中 ───────── -->
+    <section id="screen-loading" class="screen" aria-label="正在计算结果">
+      <div class="loading">
+        <div class="loading__seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" class="ring ring--outer"/>
+            <circle cx="60" cy="60" r="44" class="ring ring--inner"/>
+          </svg>
+          <span id="loadingGlyph">傲</span>
+        </div>
+        <p class="loading__text" id="loadingText" aria-live="polite">正在翻阅你的灵魂档案…</p>
+      </div>
+    </section>
+
+    <!-- ───────── 结果 ───────── -->
+    <section id="screen-result" class="screen" aria-label="测试结果">
+      <div class="result" id="result">
+        <article class="share-card" id="shareCard">
+          <div class="share-card__frame" aria-hidden="true"></div>
+          <header class="sc-head">
+            <span>七宗罪人格测试</span>
+            <span id="scNo">No. I / VII</span>
+          </header>
+
+          <div class="sc-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="56"/>
+              <circle cx="60" cy="60" r="49"/>
+              <g class="sc-seal__ticks" id="scTicks"></g>
+            </svg>
+            <span class="sc-seal__glyph" id="scGlyph">傲</span>
+          </div>
+
+          <p class="sc-label">你的灵魂原罪是</p>
+          <h2 class="sc-name" id="scName">傲慢</h2>
+          <p class="sc-latin" id="scLatin">SUPERBIA · PRIDE</p>
+          <p class="sc-title" id="scTitle">「孤高的王冠」</p>
+          <blockquote class="sc-slogan" id="scSlogan"></blockquote>
+          <ul class="sc-keywords" id="scKeywords"></ul>
+          <div class="sc-badges" id="scBadges"></div>
+
+          <div class="sc-spectrum" id="scSpectrum" aria-label="七罪指数"></div>
+
+          <footer class="sc-foot">
+            <span>测测你的灵魂原罪</span>
+            <span id="scDate"></span>
+          </footer>
+        </article>
+
+        <p class="share-tip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>
+          截图上方卡片，即可分享到小红书 / 朋友圈
+        </p>
+
+        <div class="actions">
+          <button type="button" class="btn btn--primary" id="btnCopy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            复制分享文案
+          </button>
+          <button type="button" class="btn btn--ghost" id="btnRetry">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>
+            重新测试
+          </button>
+        </div>
+
+        <div class="detail">
+          <section class="panel">
+            <h3 class="panel__title"><span>壹</span>性格特点</h3>
+            <ul class="trait-list" id="dTraits"></ul>
+          </section>
+
+          <section class="panel">
+            <h3 class="panel__title"><span>贰</span>匹配理由</h3>
+            <p class="panel__text" id="dReason"></p>
+            <p class="panel__text panel__text--muted" id="dReasonData"></p>
+          </section>
+
+          <section class="panel">
+            <h3 class="panel__title"><span>叁</span>隐藏优势</h3>
+            <p class="panel__text" id="dHidden"></p>
+          </section>
+
+          <section class="panel">
+            <h3 class="panel__title"><span>肆</span>趣味彩蛋</h3>
+            <p class="roast" id="dRoast"></p>
+            <dl class="egg-grid" id="dEggs"></dl>
+            <p class="panel__text panel__text--muted" id="dSecond"></p>
+          </section>
+        </div>
+
+        <button type="button" class="btn btn--ghost btn--wide" id="btnRetry2">再测一次，看看灵魂会不会变</button>
+        <p class="result-note">本测试为趣味娱乐内容，结果不代表专业心理评估</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="scoring.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
